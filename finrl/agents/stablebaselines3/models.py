@@ -57,7 +57,12 @@ class TensorboardCallback(BaseCallback):
 
     def _on_rollout_end(self) -> bool:
         try:
-            rollout_buffer_rewards = self.locals["rollout_buffer"].rewards.flatten()
+            if "rollout_buffer" in self.locals:
+                rollout_buffer = self.locals["rollout_buffer"]
+            else:
+                return True
+
+            rollout_buffer_rewards = rollout_buffer.rewards.flatten()
             self.logger.record(
                 key="train/reward_min", value=min(rollout_buffer_rewards)
             )
@@ -72,7 +77,7 @@ class TensorboardCallback(BaseCallback):
             self.logger.record(key="train/reward_min", value=None)
             self.logger.record(key="train/reward_mean", value=None)
             self.logger.record(key="train/reward_max", value=None)
-            print("Logging Error:", error)
+            # print("Logging Error:", error)
         return True
 
 
