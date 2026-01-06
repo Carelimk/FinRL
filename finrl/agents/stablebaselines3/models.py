@@ -59,6 +59,8 @@ class TensorboardCallback(BaseCallback):
         try:
             if "rollout_buffer" in self.locals:
                 rollout_buffer = self.locals["rollout_buffer"]
+            elif hasattr(self.model, "rollout_buffer"):
+                rollout_buffer = self.model.rollout_buffer
             else:
                 return True
 
